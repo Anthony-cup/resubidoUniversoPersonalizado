@@ -621,6 +621,8 @@
             Envía captura ami whatsapp para demostrar de que eres seguidor en mi TikTok y te dare tu key gratis: 
             <a href="https://vm.tiktok.com/ZSHWvWoSgPaGx-5S0k5/" class="link" target="_blank">abrir tiktok </a><br>
             <button onclick="window.open('https://wa.me/918867591', '_blank')" style="margin-top: 10px; background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">"click" para obtener tu key</button>
+            <br><br>
+            <button onclick="window.open('https://anthoyeje.github.io/panel-visual-de-key-whatsapp/', '_blank')" style="background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">Key disponibles</button>
           </p>
         </div>
       </div>
@@ -755,7 +757,7 @@
     </div>
   </div>
 
-  <div class="preview-panel" id="previewPanel">
+  <div class="preview-panel hidden" id="previewPanel">
     <header>
       Guía de la plantilla
       <button onclick="cerrarPanel()">×</button>
@@ -763,7 +765,7 @@
     <img id="previewImage" src="" alt="Guía de la plantilla">
   </div>
 
-  <div class="confirmation-panel" id="confirmationPanel">
+  <div class="confirmation-panel hidden" id="confirmationPanel">
     <header>
       Información Guardada
       <button onclick="cerrarConfirmationPanel()">×</button>
@@ -771,7 +773,7 @@
     <p id="confirmationMessage"></p>
   </div>
 
-  <div class="support-panel" id="supportPanel">
+  <div class="support-panel hidden" id="supportPanel">
     <header>
       Apoyo al Creador
       <button onclick="cerrarSupportPanel()">×</button>
@@ -1122,6 +1124,7 @@
         await set(ref(database, "usuarios/" + usuario), datos);
 
         confirmationMessage.innerHTML = `✅ ¡Información guardada exitosamente!<br>Tu link ya se generó correctamente, ya puedes compartirlo a tu pareja o amiga ...<br><small>Tu información se guardará solo por 8 horas y luego se eliminará para mayor privacidad.</small>`;
+        confirmationPanel.classList.remove("hidden");
         confirmationPanel.classList.add("open");
 
         const linkHigh = `https://anthony-cup.github.io/sorpresa-de-universo/?id=${usuario}`;
@@ -1261,22 +1264,27 @@
       }
 
       previewImage.src = imagenSrc;
+      previewPanel.classList.remove("hidden");
       previewPanel.classList.add("open");
     };
 
     window.cerrarPanel = function() {
+      document.getElementById("previewPanel").classList.add("hidden");
       document.getElementById("previewPanel").classList.remove("open");
     };
 
     window.cerrarConfirmationPanel = function() {
+      document.getElementById("confirmationPanel").classList.add("hidden");
       document.getElementById("confirmationPanel").classList.remove("open");
     };
 
     window.cerrarSupportPanel = function() {
+      document.getElementById("supportPanel").classList.add("hidden");
       document.getElementById("supportPanel").classList.remove("open");
     };
 
     window.abrirSupportPanel = function() {
+      document.getElementById("supportPanel").classList.remove("hidden");
       document.getElementById("supportPanel").classList.add("open");
     };
 
