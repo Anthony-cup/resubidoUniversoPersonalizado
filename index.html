@@ -109,13 +109,10 @@
       box-shadow: 
         inset 0 2px 10px rgba(0, 0, 0, 0.5),
         0 10px 30px rgba(0, 0, 0, 0.3);
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     input {
-      flex: 1;
+      width: 100%;
       padding: 18px;
       background: #2d2d2d;
       border: 2px solid #444;
@@ -237,7 +234,7 @@
     }
 
     .panel-1-generator {
-      background: #c5cad2;
+      background: #d0d5dc;
       border-radius: 30px;
       padding: 40px;
       max-width: 800px;
@@ -245,8 +242,6 @@
       box-shadow: 
         20px 20px 60px #bebebe,
         -20px -20px 60px #ffffff;
-      max-height: 80vh;
-      overflow-y: auto;
     }
 
     .panel-1-generator .header {
@@ -273,7 +268,7 @@
     }
 
     .panel-1-generator .card {
-      background: #c5cad2;
+      background: #d0d5dc;
       border-radius: 20px;
       padding: 25px;
       margin: 20px 0;
@@ -290,7 +285,7 @@
     }
 
     .panel-1-generator .input-field {
-      background: #c5cad2;
+      background: #d0d5dc;
       border: none;
       border-radius: 15px;
       padding: 14px 18px;
@@ -304,7 +299,7 @@
     }
 
     .panel-1-generator .btn {
-      background: #c5cad2;
+      background: #d0d5dc;
       border: none;
       border-radius: 15px;
       padding: 12px 24px;
@@ -509,7 +504,7 @@
       border-radius: 15px;
       border: none;
       cursor: pointer;
-      margin-top: 0;
+      margin-top: 10px;
     }
 
     @media (max-width: 600px) {
@@ -517,7 +512,7 @@
       .panel-1 { max-width: 100%; padding: 30px; border-radius: 25px; }
       .header-layer { padding: 40px 30px 60px; }
       .content-layer { padding: 40px 30px 30px; }
-      .input-elevated { padding: 20px; flex-direction: column; gap: 5px; }
+      .input-elevated { padding: 20px; }
       input { padding: 15px; font-size: 14px; }
       button { padding: 15px; font-size: 14px; }
       .btn-container { gap: 10px; flex-direction: column; }
@@ -555,7 +550,7 @@
         </p>
         <div class="input-elevated">
           <input id="inputId" type="text" maxlength="10" placeholder="TU KEY AQUÍ" autofocus inputmode="numeric" />
-          <button class="paste-btn" onclick="pasteKey()">Pegar</button>
+         
         </div>
         <div class="btn-container">
           <button class="btn-main" id="btnCheck">Ingresar</button>
@@ -648,6 +643,15 @@
           </div>
 
           <div id="mensaje"></div>
+
+          <div id="loading" class="hidden">
+            <div style="text-align: center;">
+              <div class="progress-container">
+                <div class="progress-bar"></div>
+              </div>
+              <p style="margin-top: 20px; font-size: 1.2em;">Guardando tu sorpresa...</p>
+            </div>
+          </div>
 
           <div class="warning-section" id="linkContainer" style="display: none;">
             <h3>⚠️ Aviso Importante:</h3>
