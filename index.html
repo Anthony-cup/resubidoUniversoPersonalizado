@@ -42,11 +42,12 @@
       justify-content: center;
       height: 100%;
       padding: 20px;
+      width: 100%;
     }
 
     .panel-1 {
       background: linear-gradient(135deg, #1c1c1c, #2d2d2d);
-      max-width: 500px;
+      max-width: 600px;
       width: 100%;
       border-radius: 35px;
       box-shadow: 
@@ -232,269 +233,144 @@
       background: #4CAF50;
     }
 
-    .form-panel {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2a 100%);
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    
-    .form-container {
-      max-width: 450px;
-      width: 100%;
-    }
-    
-    .form-panel .panel {
-      background: linear-gradient(135deg, #1a2332 0%, #2a1a2f 100%);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(100, 200, 255, 0.3);
-      border-radius: 20px;
+    .panel-1-generator {
+      background: #d0d5dc;
+      border-radius: 30px;
       padding: 40px;
-      box-shadow: 0 8px 32px rgba(100, 200, 255, 0.15), 0 0 40px rgba(255, 100, 180, 0.1);
-      position: relative;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 
+        20px 20px 60px #bebebe,
+        -20px -20px 60px #ffffff;
     }
-    
-    .form-panel .panel h2 {
-      background: linear-gradient(135deg, #64c8ff 0%, #ff64b4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+
+    .panel-1-generator .header {
       text-align: center;
-      margin-bottom: 30px;
-      font-size: 1.8em;
-      letter-spacing: 2px;
-      font-weight: 700;
+      margin-bottom: 35px;
     }
-    
-    .form-panel .tag {
-      display: inline-block;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.75em;
-      margin: 5px 5px 15px 0;
-    }
-    
-    .form-panel .info-text {
-      color: #64c8ff;
-      font-size: 0.85em;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    
-    .form-panel .info-text strong {
-      color: #ff64b4;
-    }
-    
-    .form-panel .section {
-      margin-bottom: 20px;
-    }
-    
-    .form-panel .features {
-      color: #64c8ff;
-      font-size: 0.9em;
+
+    .panel-1-generator .emoji-big {
+      font-size: 60px;
       margin-bottom: 15px;
+      filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.2));
     }
-    
-    .form-panel label {
-      color: #64c8ff;
-      display: block;
-      margin-bottom: 8px;
-      font-size: 0.9em;
+
+    .panel-1-generator h2 {
+      color: #2d3748;
+      font-size: 26px;
+      margin: 0 0 12px 0;
+    }
+
+    .panel-1-generator .subtitle {
+      color: #718096;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .panel-1-generator .card {
+      background: #d0d5dc;
+      border-radius: 20px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 
+        inset 8px 8px 16px #bebebe,
+        inset -8px -8px 16px #ffffff;
+    }
+
+    .panel-1-generator .card-title {
+      color: #2d3748;
       font-weight: 600;
-    }
-    
-    .form-panel input[type="text"] {
-      width: 100%;
-      padding: 12px;
-      background: rgba(20, 30, 45, 0.6);
-      border: 1px solid rgba(100, 200, 255, 0.3);
-      border-radius: 10px;
-      color: #64c8ff;
-      font-size: 14px;
-    }
-    
-    .form-panel input[type="text"]::placeholder {
-      color: rgba(100, 200, 255, 0.4);
-    }
-    
-    .form-panel input[type="text"]:focus {
-      outline: none;
-      border-color: #64c8ff;
-      box-shadow: 0 0 10px rgba(100, 200, 255, 0.3);
-    }
-    
-    .form-panel input[type="file"] {
-      width: 100%;
-      padding: 12px;
-      background: rgba(20, 30, 45, 0.6);
-      border: 1px solid rgba(100, 200, 255, 0.3);
-      border-radius: 10px;
-      color: #64c8ff;
-      font-size: 14px;
-    }
-    
-    .form-panel button {
-      width: 100%;
-      padding: 15px;
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.2) 0%, rgba(255, 100, 180, 0.2) 100%);
-      color: #64c8ff;
-      border: 1px solid rgba(100, 200, 255, 0.4);
-      border-radius: 10px;
+      margin-bottom: 15px;
       font-size: 16px;
+    }
+
+    .panel-1-generator .input-field {
+      background: #d0d5dc;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      width: 100%;
+      margin: 10px 0;
+      box-shadow: 
+        inset 5px 5px 10px #bebebe,
+        inset -5px -5px 10px #ffffff;
+      color: #2d3748;
+      font-size: 14px;
+    }
+
+    .panel-1-generator .btn {
+      background: #d0d5dc;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 24px;
+      margin: 8px 5px;
       cursor: pointer;
       font-weight: 600;
-      margin-top: 10px;
-      box-shadow: 0 4px 15px rgba(100, 200, 255, 0.15);
-      transition: all 0.3s ease;
-    }
-    
-    .form-panel button:hover {
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.3) 0%, rgba(255, 100, 180, 0.3) 100%);
-      box-shadow: 0 6px 20px rgba(100, 200, 255, 0.25);
-      transform: translateY(-2px);
+      color: #4a5568;
+      box-shadow: 
+        5px 5px 10px #bebebe,
+        -5px -5px 10px #ffffff;
     }
 
-    .form-panel #loading { 
-      display: none; 
-      position: fixed; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
-      height: 100%; 
-      background: rgba(0, 0, 0, 0.8); 
-      z-index: 9999; 
-      justify-content: center; 
-      align-items: center; 
-      flex-direction: column; 
-      color: white; 
-    }
-    .form-panel .progress-container { width: 100%; max-width: 300px; height: 20px; background: rgba(100, 200, 255, 0.1); border-radius: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid rgba(100, 200, 255, 0.3); }
-    .form-panel .progress-bar { height: 100%; background: linear-gradient(135deg, #64c8ff 0%, #ff64b4 100%); width: 0%; transition: width 0.3s ease; }
-    .form-panel #creationResult { 
-      display: none; 
-      text-align: center; 
-      margin-top: 30px; 
-      padding: 30px; 
-      background: rgba(100, 200, 255, 0.05); 
-      border-radius: 10px; 
-      border: 1px solid rgba(100, 200, 255, 0.3); 
-    }
-    .form-panel #creationResult.success { color: #64c8ff; }
-    .form-panel #creationResult.error { color: #ff64b4; }
-    .form-panel .link-display { 
-      background: rgba(20, 30, 45, 0.6); 
-      border: 1px solid rgba(100, 200, 255, 0.3); 
-      border-radius: 10px; 
-      padding: 15px; 
-      margin: 20px 0; 
-      word-break: break-all; 
-      font-family: monospace; 
-      font-size: 0.9em; 
-      color: #64c8ff; 
-    }
-    .form-panel .link-buttons { 
-      display: flex; 
-      gap: 10px; 
-      justify-content: center; 
-      flex-wrap: wrap; 
-      margin-top: 20px; 
-    }
-    .form-panel .link-btn { 
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.2) 0%, rgba(255, 100, 180, 0.2) 100%); 
-      color: #64c8ff; 
-      border: 1px solid rgba(100, 200, 255, 0.4); 
-      padding: 12px 24px; 
-      border-radius: 10px; 
-      font-weight: bold; 
-      cursor: pointer; 
-      transition: all 0.3s ease; 
-      font-size: 1em; 
-      box-shadow: 0 4px 15px rgba(100, 200, 255, 0.15);
-    }
-    .form-panel .link-btn:hover { 
-      background: linear-gradient(135deg, rgba(100, 200, 255, 0.3) 0%, rgba(255, 100, 180, 0.3) 100%); 
-      box-shadow: 0 6px 20px rgba(100, 200, 255, 0.25); 
-      transform: translateY(-2px); 
-    }
-    .form-panel .link-btn.copy { background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%); }
-    .form-panel .link-btn.open { background: linear-gradient(135deg, #ff6b9d 0%, #ee5a24 100%); }
-    .form-panel #creationResult a { color: #64c8ff; text-decoration: none; font-size: 1.1em; }
-    .form-panel #creationResult a:hover { text-decoration: underline; }
-
-    .form-panel .countdown-fixed {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(6,17,28,.75);
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,.03);
-      backdrop-filter: blur(4px);
-      font-size: 13px;
-      color: #aaa;
-      min-width: 140px;
-      text-align: center;
+    .panel-1-generator .btn:hover {
+      box-shadow: 
+        inset 3px 3px 6px #bebebe,
+        inset -3px -3px 6px #ffffff;
     }
 
-    .form-panel .section-title {
-      color: #ffffff;
-      font-size: 1.2em;
-      font-weight: bold;
-      margin-top: 20px;
-      margin-bottom: 10px;
-      padding: 10px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
+    .panel-1-generator .warning-section {
+      background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 30px;
+      box-shadow: 0 10px 30px rgba(237, 137, 54, 0.3);
     }
 
-    .form-panel .input-container, .form-panel .button-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 15px;
-      margin-bottom: 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .form-panel .show-button {
-      width: auto;
-      background: linear-gradient(45deg, #c0c0c0, #00ff85);
-      padding: 8px 12px;
-      font-size: 0.9em;
-      border-radius: 8px;
+    .panel-1-generator .warning-section h3 {
       color: white;
-      border: none;
-      cursor: pointer;
+      margin: 0 0 20px 0;
+      font-size: 20px;
     }
 
-    .form-panel .photos-container, .form-panel .phrases-container {
+    .panel-1-generator .link-group {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 12px 0;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-1-generator .link-group strong {
+      color: white;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .panel-1-generator .input-field:focus {
+      outline: none;
+      box-shadow: 
+        inset 5px 5px 10px #bebebe,
+        inset -5px -5px 10px #ffffff,
+        0 0 0 3px rgba(99, 102, 241, 0.3);
+    }
+
+    .panel-1-generator .phrases-container, .panel-1-generator .photos-container {
       max-height: 0;
       overflow: hidden;
       transition: max-height 0.5s ease;
-      margin-top: 15px;
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
     }
 
-    .form-panel .photos-container.open, .form-panel .phrases-container.open {
+    .panel-1-generator .phrases-container.open, .panel-1-generator .photos-container.open {
       max-height: 1500px;
     }
 
-    .form-panel .photos-message, .form-panel .phrases-message {
-      text-align: center;
-      color: #e6e6ff;
-      font-size: 1em;
-      margin: 15px 0;
-      font-style: italic;
+    .panel-1-generator .phrases-message, .panel-1-generator .photos-message {
+      color: #718096;
+      font-size: 13px;
+      margin: 12px 0;
     }
 
-    .success, .error {
+    .panel-1-generator .success, .panel-1-generator .error {
       margin-top: 15px;
       font-weight: bold;
       text-align: center;
@@ -503,67 +379,132 @@
       border-radius: 10px;
     }
 
-    .success {
+    .panel-1-generator .success {
       color: #00ff85;
       background: rgba(0, 255, 133, 0.2);
     }
 
-    .error {
+    .panel-1-generator .error {
       color: #b300ff;
       background: rgba(179, 0, 255, 0.2);
     }
 
-    .link-container {
-      margin-top: 20px;
+    .preview-panel, .confirmation-panel, .support-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 450px;
+      max-height: 80vh;
+      border-radius: 15px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      padding: 20px;
+      text-align: center;
+      overflow-y: auto;
+      background: linear-gradient(135deg, #1a2332 0%, #2a1a2f 100%);
+      color: #e6e6ff;
+      border: 2px solid #b300ff;
+    }
+
+    .preview-panel.open, .confirmation-panel.open, .support-panel.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .preview-panel img {
+      width: 100%;
+      max-height: calc(60vh - 60px);
+      object-fit: contain;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-panel header, .confirmation-panel header, .support-panel header {
+      padding: 15px;
+      color: white;
+      font-size: 1.2em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 13px 13px 0 0;
+      background: linear-gradient(45deg, #b300ff, #00ff85);
+    }
+
+    .preview-panel header button, .confirmation-panel header button, .support-panel header button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.5em;
+      cursor: pointer;
+    }
+
+    .confirmation-panel p {
+      color: #e6e6ff;
+      font-size: 1em;
+      margin: 15px 0;
+    }
+
+    .confirmation-panel .highlight {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .support-panel .support-message {
+      color: #e6e6ff;
+      font-size: 1em;
+      margin-bottom: 20px;
+      font-weight: 600;
       text-align: center;
     }
 
-    .link-message {
-      color: #e6e6ff;
-      font-size: 1em;
-      margin-bottom: 15px;
-      font-style: italic;
-      background: rgba(179, 0, 255, 0.2);
-      border: 2px solid #b300ff;
+    .support-panel .payment-option {
+      margin-bottom: 20px;
       padding: 15px;
       border-radius: 10px;
-      text-align: left;
-    }
-
-    .link-high, .link-low {
-      padding: 15px;
-      border-radius: 10px;
-      margin-bottom: 12px;
       background: rgba(255, 255, 255, 0.1);
+      transition: none;
     }
 
-    .link-high {
-      border: 1px solid rgba(179, 0, 255, 0.5);
-    }
-
-    .link-low {
-      border: 1px solid rgba(0, 255, 133, 0.5);
-    }
-
-    .link-high input, .link-low input {
-      width: 100%;
-      padding: 10px;
+    .support-panel .payment-option h3 {
+      color: #ffffff;
+      font-size: 1.1em;
       margin-bottom: 10px;
-      background: rgba(255, 255, 255, 0.15);
-      color: #e6e6ff;
-      font-size: 0.9em;
+      text-align: center;
     }
 
-    .link-high button, .link-low button {
-      width: 48%;
-      margin: 2px;
-      font-size: 0.9em;
-      background: #25d366;
-      color: #fff;
-      border: none;
-      padding: 10px;
+    .support-panel .payment-option .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .support-panel .payment-option .logo-container img {
+      width: 120px;
+      height: auto;
       border-radius: 8px;
+    }
+
+    .support-panel button {
+      background: linear-gradient(45deg, #650A93, #A55DC7);
+      margin-top: 8px;
+      font-size: 1em;
+      padding: 12px;
+      border-radius: 10px;
+      color: white;
+      width: 100%;
+    }
+
+    .paste-btn {
+      background: linear-gradient(135deg, #ff0080, #ff8c00);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 15px;
+      border: none;
       cursor: pointer;
+      margin-top: 10px;
     }
 
     @media (max-width: 600px) {
@@ -576,17 +517,17 @@
       button { padding: 15px; font-size: 14px; }
       .btn-container { gap: 10px; flex-direction: column; }
       .info-card { padding: 20px; border-radius: 15px; }
-      .form-panel .panel { padding: 30px; }
-      .form-panel h2 { font-size: 1.5em; }
-      .form-panel input[type="text"] { padding: 10px; font-size: 13px; }
-      .form-panel button { padding: 12px; font-size: 14px; }
+      .panel-1-generator { padding: 30px; }
+      .panel-1-generator h2 { font-size: 1.5em; }
+      .panel-1-generator .input-field { padding: 10px; font-size: 13px; }
+      .panel-1-generator .btn { padding: 12px; font-size: 14px; }
       .toast { 
         right: 10px; 
         left: 10px; 
         max-width: none; 
         top: 10px; 
       }
-      .link-high button, .link-low button {
+      .link-group button {
         width: 100%;
         margin: 2px 0;
       }
@@ -609,6 +550,7 @@
         </p>
         <div class="input-elevated">
           <input id="inputId" type="text" maxlength="10" placeholder="TU KEY AQUÍ" autofocus inputmode="numeric" />
+          <button class="paste-btn" onclick="pasteKey()">Pegar</button>
         </div>
         <div class="btn-container">
           <button class="btn-main" id="btnCheck">Ingresar</button>
@@ -628,119 +570,79 @@
       </div>
     </div>
 
-    <div id="formPanel" class="form-panel hidden">
-      <div class="form-container">
-        <div class="panel">
+    <div id="formPanel" class="hidden">
+      <div class="stage">
+        <div class="panel-1-generator">
           <div id="countdownFixed" class="countdown-fixed hidden">
             <span class="label">Tiempo restante</span>
             <div class="time" id="countdownTime">--:--:--</div>
           </div>
-          <h2>🌌 Personalización del Universo V2.5</h2>
+          
+          <div class="header">
+            <div class="emoji-big">🌌</div>
+            <h2>Personalización del Universo V2.5</h2>
+            <p class="subtitle">Crea tu propio universo con frases y fotos que orbitarán tu planeta. ¡Usa los botones para explorar las opciones!</p>
+          </div>
 
-          <p class="info-text">Crea tu propio universo con frases y fotos que orbitarán tu planeta. ¡Usa los botones para explorar las opciones!</p>
+          <div class="card">
+            <div class="card-title">🌍 Nombre en el Planeta:</div>
+            <input class="input-field" type="text" id="nombrePlaneta" placeholder="Ej: Luna">
+            <button class="btn" onclick="mostrarGuia('nombrePlaneta')">Guía</button>
+          </div>
 
-          <div class="input-container">
-            <div style="flex: 1;">
-              <label>🌍 Nombre en el Planeta:</label>
-              <input type="text" id="nombrePlaneta" placeholder="Ej: Luna">
+          <div class="card">
+            <div class="card-title">🌟 Frases Girando</div>
+            <button class="btn" onclick="togglePhrasesContainer()">Desplegar Frases</button>
+            <button class="btn" onclick="mostrarGuia('fraseGirando')">Guía</button>
+            <p class="phrases-message">
+                Solo necesitas una frase, ¡pero puedes agregar hasta 5!
+            </p>
+            <div class="phrases-container" id="phrasesContainer">
+              <input class="input-field" type="text" id="fraseGirando1" placeholder="Ej: Te amo">
+              <input class="input-field" type="text" id="fraseGirando2" placeholder="Ej: Siempre juntos">
+              <input class="input-field" type="text" id="fraseGirando3" placeholder="Ej: Mi amor">
+              <input class="input-field" type="text" id="fraseGirando4" placeholder="Ej: Eres mi todo">
+              <input class="input-field" type="text" id="fraseGirando5" placeholder="Ej: Para siempre">
             </div>
-            <button class="show-button" onclick="mostrarGuia('nombrePlaneta')">Guía</button>
           </div>
 
-          <div class="section-title">🌟 Frases Girando</div>
-          <div class="button-container">
-            <button onclick="togglePhrasesContainer()">Desplegar Frases</button>
-            <button class="show-button" onclick="mostrarGuia('fraseGirando')">Guía</button>
-          </div>
-          <div class="phrases-container" id="phrasesContainer">
-            <div class="phrases-message">Solo necesitas una frase, ¡pero puedes agregar hasta 5!</div>
-
-            <label>🌟 Frase o Palabra Girando 1:</label>
-            <input type="text" id="fraseGirando1" placeholder="Ej: Te amo">
-
-            <label>🌟 Frase o Palabra Girando 2:</label>
-            <input type="text" id="fraseGirando2" placeholder="Ej: Siempre juntos">
-
-            <label>🌟 Frase o Palabra Girando 3:</label>
-            <input type="text" id="fraseGirando3" placeholder="Ej: Mi amor">
-
-            <label>🌟 Frase o Palabra Girando 4:</label>
-            <input type="text" id="fraseGirando4" placeholder="Ej: Eres mi todo">
-
-            <label>🌟 Frase o Palabra Girando 5:</label>
-            <input type="text" id="fraseGirando5" placeholder="Ej: Para siempre">
-          </div>
-
-          <div class="section-title">📸 Fotos Girando</div>
-          <div class="button-container">
-            <button onclick="togglePhotosContainer()">Desplegar Fotos</button>
-            <button class="show-button" onclick="mostrarGuia('fotoGirando')">Guía</button>
-          </div>
-          <div class="photos-container" id="photosContainer">
-            <div class="photos-message">Solo necesitas una foto, ¡pero puedes agregar hasta 10!</div>
-
-            <label>📸 Foto para Girar 1:</label>
-            <input type="file" id="fotoGirando1" accept="image/*">
-
-            <label>📸 Foto para Girar 2:</label>
-            <input type="file" id="fotoGirando2" accept="image/*">
-
-            <label>📸 Foto para Girar 3:</label>
-            <input type="file" id="fotoGirando3" accept="image/*">
-
-            <label>📸 Foto para Girar 4:</label>
-            <input type="file" id="fotoGirando4" accept="image/*">
-
-            <label>📸 Foto para Girar 5:</label>
-            <input type="file" id="fotoGirando5" accept="image/*">
-
-            <label>📸 Foto para Girar 6:</label>
-            <input type="file" id="fotoGirando6" accept="image/*">
-
-            <label>📸 Foto para Girar 7:</label>
-            <input type="file" id="fotoGirando7" accept="image/*">
-
-            <label>📸 Foto para Girar 8:</label>
-            <input type="file" id="fotoGirando8" accept="image/*">
-
-            <label>📸 Foto para Girar 9:</label>
-            <input type="file" id="fotoGirando9" accept="image/*">
-
-            <label>📸 Foto para Girar 10:</label>
-            <input type="file" id="fotoGirando10" accept="image/*">
-          </div>
-
-          <div class="input-container">
-            <div style="flex: 1;">
-              <label>💫 Foto de la Estrella Fugaz:</label>
+          <div class="card">
+            <div class="card-title">📸 Fotos Girando</div>
+            <button class="btn" onclick="togglePhotosContainer()">Desplegar Fotos</button>
+            <button class="btn" onclick="mostrarGuia('fotoGirando')">Guía</button>
+            <p class="photos-message">
+                Solo necesitas una foto, ¡pero puedes agregar hasta 10!
+            </p>
+            <div class="photos-container" id="photosContainer">
+              <input class="input-field" type="file" id="fotoGirando1" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando2" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando3" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando4" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando5" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando6" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando7" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando8" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando9" accept="image/*">
+              <input class="input-field" type="file" id="fotoGirando10" accept="image/*">
             </div>
-            <button class="show-button" onclick="mostrarGuia('estrellaFugaz')">Guía</button>
           </div>
-          <input type="file" id="estrellaFugaz" accept="image/*">
 
-          <button id="btnGenerate" onclick="guardarInformacion()">Guardar Información</button>
-          <button onclick="abrirSupportPanel()">Apoyar al creador</button>
+          <div class="card">
+            <div class="card-title">💫 Foto de la Estrella Fugaz:</div>
+            <input class="input-field" type="file" id="estrellaFugaz" accept="image/*">
+            <button class="btn" onclick="mostrarGuia('estrellaFugaz')">Guía</button>
+          </div>
+
+          <div style="text-align: center; margin: 25px 0;">
+            <button class="btn" style="font-size: 16px; padding: 15px 40px;" onclick="guardarInformacion()">
+                Guardar Información
+            </button>
+            <button class="btn" style="font-size: 16px; padding: 15px 40px;" onclick="abrirSupportPanel()">
+                Apoyar al creador
+            </button>
+          </div>
 
           <div id="mensaje"></div>
-
-          <div class="link-container" id="linkContainer" style="display: none;">
-            <div class="link-message">
-              ⚠️ <b>Aviso Importante:</b><br><br>
-              👉 <b>Elige el enlace según tu dispositivo:</b><br><br>
-              💻 <b>PC / Celulares de Gama Alta</b><br>
-              <div class="link-high">
-                <input type="text" id="linkGeneradoHigh" readonly>
-                <button onclick="abrirLink('high')">🔗 Abrir Link (💻 PC / 🔝 Gama Alta)</button>
-                <button onclick="compartirWhatsapp('high')">💬 Compartir WhatsApp (💻 PC / 🔝 Gama Alta)</button>
-              </div><br>
-              📱 <b>Celulares de Gama Baja</b><br>
-              <div class="link-low">
-                <input type="text" id="linkGeneradoLow" readonly>
-                <button onclick="abrirLink('low')">🔗 Abrir Link (📱 Gama Baja)</button>
-                <button onclick="compartirWhatsapp('low')">💬 Compartir WhatsApp (📱 Gama Baja)</button>
-              </div>
-            </div>
-          </div>
 
           <div id="loading" class="hidden">
             <div style="text-align: center;">
@@ -751,7 +653,26 @@
             </div>
           </div>
 
-          <div id="creationResult"></div>
+          <div class="warning-section" id="linkContainer" style="display: none;">
+            <h3>⚠️ Aviso Importante:</h3>
+            <p style="color: white; margin-bottom: 20px;">
+                <strong>👉 Elige el enlace según tu dispositivo:</strong>
+            </p>
+            
+            <div class="link-group">
+                <strong>💻 PC / Celulares de Gama Alta</strong>
+                <input class="input-field" type="text" id="linkGeneradoHigh" readonly>
+                <button class="btn" onclick="abrirLink('high')">🔗 Abrir Link (💻 PC / 🔝 Gama Alta)</button>
+                <button class="btn" onclick="compartirWhatsapp('high')">💬 Compartir WhatsApp (💻 PC / 🔝 Gama Alta)</button>
+            </div>
+
+            <div class="link-group">
+                <strong>📱 Celulares de Gama Baja</strong>
+                <input class="input-field" type="text" id="linkGeneradoLow" readonly>
+                <button class="btn" onclick="abrirLink('low')">🔗 Abrir Link (📱 Gama Baja)</button>
+                <button class="btn" onclick="compartirWhatsapp('low')">💬 Compartir WhatsApp (📱 Gama Baja)</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -839,14 +760,10 @@
     const formPanel = document.getElementById('formPanel');
     const countdownFixed = document.getElementById('countdownFixed');
     const countdownTime = document.getElementById('countdownTime');
-    const btnGenerate = document.getElementById('btnGenerate');
     const loading = document.getElementById('loading');
-    const creationResult = document.getElementById('creationResult');
-    const progressBar = loading.querySelector('.progress-bar');
     const toastEl = document.getElementById('toast');
 
     let currentId = null; let countdownInterval = null;
-    let generatedLink = '';
 
     function showToast(message, type = 'error') {
       toastEl.textContent = message;
@@ -985,6 +902,15 @@
       }
     });
 
+    async function pasteKey() {
+      try {
+        const text = await navigator.clipboard.readText();
+        inputId.value = text;
+      } catch (err) {
+        showToast('Error al pegar desde el portapapeles.', 'error');
+      }
+    }
+
     function generateRandomId() {
       const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
       let result = '';
@@ -993,14 +919,6 @@
       }
       return result.toLowerCase();
     }
-
-    window.onload = function() {
-      const savedId = readCookie('genid_secret_current');
-      if (savedId) {
-        // Check if still valid
-        // For simplicity, reload if needed, but since countdown handles it
-      }
-    };
 
     window.togglePhotosContainer = function() {
       const photosContainer = document.getElementById("photosContainer");
@@ -1015,12 +933,6 @@
     window.guardarInformacion = async function() {
       loading.style.display = 'flex';
       document.body.style.overflow = 'hidden';
-      creationResult.style.display = 'none';
-      progressBar.style.width = '0%';
-
-      setTimeout(() => { progressBar.style.width = '30%'; }, 300);
-      setTimeout(() => { progressBar.style.width = '60%'; }, 800);
-      setTimeout(() => { progressBar.style.width = '90%'; }, 1300);
 
       let usuario = generateRandomId();
       const nombrePlaneta = document.getElementById("nombrePlaneta").value.trim();
@@ -1135,17 +1047,6 @@
 
         loading.style.display = 'none';
         document.body.style.overflow = '';
-        creationResult.innerHTML = `
-          <p class="success">Guardado exitosamente. Tu sorpresa está lista para compartir.</p>
-          <div class="link-display">${linkHigh}</div>
-          <div class="link-buttons">
-            <button class="link-btn copy" onclick="copyToClipboard('${linkHigh}')">Copiar Link</button>
-            <button class="link-btn open" onclick="window.open('${linkHigh}', '_blank')">Abrir Sorpresa</button>
-          </div>
-          <p style="margin-top: 20px; font-size: 1.1em;">Envíaselo a esa persona especial.</p>
-        `;
-        creationResult.className = 'success';
-        creationResult.style.display = 'block';
         showToast('Sorpresa guardada exitosamente.', 'success');
 
         setTimeout(async () => {
@@ -1206,15 +1107,6 @@
         };
         reader.onerror = reject;
         reader.readAsDataURL(file);
-      });
-    }
-
-    function copyToClipboard(text) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('¡Link copiado al portapapeles!', 'success');
-      }).catch(err => {
-        console.error('Error copying text: ', err);
-        showToast('Error al copiar el link.', 'error');
       });
     }
 
