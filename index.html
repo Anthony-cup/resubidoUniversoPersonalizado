@@ -507,6 +507,41 @@
       margin-top: 10px;
     }
 
+    /* Toast styles */
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #333;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 5px;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateX(100%);
+      max-width: 300px;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .toast.error {
+      background: #f44336;
+    }
+
+    .toast.success {
+      background: #4CAF50;
+    }
+
+    /* Progress bar for loading */
+    .progress-container { width: 100%; max-width: 300px; height: 20px; background: rgba(0, 0, 0, 0.1); border-radius: 10px; overflow: hidden; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .progress-bar { height: 100%; background: linear-gradient(135deg, #ff0080, #ff8c00); width: 0%; transition: width 0.3s ease; }
+
     @media (max-width: 600px) {
       .stage { padding: 20px; }
       .panel-1 { max-width: 100%; padding: 30px; border-radius: 25px; }
@@ -572,8 +607,8 @@
 
     <div id="formPanel" class="hidden">
       <div class="stage">
-        <div class="panel-1-generator">
-          <div id="countdownFixed" class="countdown-fixed hidden">
+        <div class="panel-1-generator" style="position: relative;">
+          <div id="countdownFixed" class="countdown-fixed hidden" style="position: absolute; top: 10px; right: 10px; background: rgba(6,17,28,.75); padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.03); backdrop-filter: blur(4px); font-size: 13px; color: #aaa; min-width: 140px; text-align: center;">
             <span class="label">Tiempo restante</span>
             <div class="time" id="countdownTime">--:--:--</div>
           </div>
@@ -818,7 +853,7 @@
           clearInterval(countdownInterval); 
           countdownTime.textContent='Expiró'; 
           showToast('Key expirada y fue eliminada.', 'error');
-          location.reload(); 
+          hideForm(); 
           return; 
         }
         const h = Math.floor(rem/3600000); const m = Math.floor((rem%3600000)/60000); const s = Math.floor((rem%60000)/1000);
