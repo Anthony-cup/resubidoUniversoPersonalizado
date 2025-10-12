@@ -265,6 +265,7 @@
                     Envía captura ami whatsapp para demostrar de que eres seguidor en mi TikTok y te dare tu key gratis: 
                     <a href="https://vm.tiktok.com/ZSHWvWoSgPaGx-5S0k5/" class="link" target="_blank">abrir tiktok </a><br>
                     <button onclick="window.open('https://wa.me/918867591', '_blank')" style="margin-top: 10px; background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">"click" para obtener tu key</button>
+                    <button onclick="window.open('https://anthoyeje.github.io/panel-visual-de-key-whatsapp/')" style="margin-top: 10px; background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">"ver" key disponibles  </button>
                 </p>
             </div>
         </div>
@@ -295,6 +296,8 @@
     const result = document.getElementById('result');
     const toastEl = document.getElementById('toast');
 
+    // Función para mostrar notificaciones toast (éxito/error) con mensajes personalizados y breves
+    // Guía: Maneja visuales de feedback; type='success' para verde (OK), 'error' para rojo (fallo)
     function showToast(message, type = 'error') {
       toastEl.textContent = message;
       toastEl.className = `toast ${type}`;
@@ -304,10 +307,20 @@
       }, 4000);
     }
 
+    // Función para leer cookies del navegador (busca por nombre exacto)
+    // Guía: Verifica si existe cookie específica para el key; falla en sitios cross-domain pero se compensa con fingerprint
     function readCookie(name){ const parts = document.cookie.split(';').map(s=>s.trim()); for(const p of parts){ if(p.startsWith(name+'=')) return p.split('=')[1]; } return null; }
-    function setCookie(name,value,expiresMs){ const d = new Date(Date.now()+expiresMs); document.cookie = `${name}=${value};expires=${d.toUTCString()};path=/;SameSite=None;Secure`; } // MODIFICADO: Agregado SameSite=None;Secure para mejor compatibilidad cross-site en HTTPS (GitHub Pages)
+    
+    // Función para setear cookies con expiración y flags para cross-site (SameSite=None;Secure para GitHub Pages HTTPS)
+    // Guía: Almacena secreto temporal; Mejora: Compatible con múltiples repos GitHub sin bloquear
+    function setCookie(name,value,expiresMs){ const d = new Date(Date.now()+expiresMs); document.cookie = `${name}=${value};expires=${d.toUTCString()};path=/;SameSite=None;Secure`; }
+    
+    // Función para eliminar cookies (expira en pasado)
+    // Guía: Limpia datos obsoletos al fallar validación
     function delCookie(name){ document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'; }
 
+    // Función para detectar tipo de key por patrón (duración en min: 1,2,10,24h,48h)
+    // Guía: Valida formato 10 dígitos + reglas específicas (prefijo + igualdades); retorna null si inválido
     function detectTypeFromPattern(id){ 
       if(!/^\d{10}$/.test(id)) return null; 
       const a = id.split('').map(d=>parseInt(d,10)); 
@@ -322,9 +335,13 @@
       if(prefix === '48' && a[2] === a[5] && a[2] === a[8]) return 2880;
       return null; 
     }
+    
+    // Función para generar secreto aleatorio para cookie (32 chars hex)
+    // Guía: Usa crypto API para random seguro; único por activación
     function makeCookieSecret(){ const arr = new Uint8Array(16); crypto.getRandomValues(arr); return Array.from(arr).map(b=>b.toString(16).padStart(2,'0')).join(''); }
 
-    // NUEVO/MODIFICADO: Función para obtener fingerprint del dispositivo (sin IP para evitar fallos en fetch)
+    // Función para obtener fingerprint del dispositivo (sin IP para evitar fallos en fetch)
+    // Guía: Captura datos locales del browser: userAgent (navegador/dispositivo), timezone (zona horaria), language (idioma), screenRes (resolución), platform (OS/tipo)
     // Mejora: Removido IP fetch por completo para prevenir errores de red/CORS en GitHub Pages diferentes. Ahora solo usa datos locales del browser para 100% fiabilidad cross-site
     function getDeviceFingerprint() {
       console.log('DEBUG: Obteniendo fingerprint del dispositivo...'); // NUEVO: Log para debug - ver en consola dónde falla
@@ -337,8 +354,9 @@
       };
     }
 
-    // MODIFICADO: Función para calcular score (sin IP, 5 factores, threshold 60% para más leniencia cross-site)
-    // Mejora: Total 100 puntos con cookie (20%), userAgent (20%), timezone (20%), language (20%), screenRes/platform (20%). Si >=60, válido. Más tolerante para variaciones menores
+    // Función para calcular score de validación (sin IP, 5 factores, threshold 60% para más leniencia cross-site)
+    // Guía: Evalúa 100 puntos total: cookie (20%, opcional), userAgent (20%, navegador exacto), timezone (20%, zona horaria), language (20%, idioma config), screenRes/platform (20%, resolución O tipo OS con tolerancia OR)
+    // Mejora: Si >=60, válido (tolera variaciones menores como rotación pantalla); razones para debug; matchedFactors cuenta hits para guía interna
     function calculateValidationScore(data, currentFingerprint) {
       console.log('DEBUG: Calculando score de validación... Data from DB:', data.activatorMeta ? 'Existe' : 'No existe'); // NUEVO: Log para ver si meta se lee bien
       const cookie = readCookie('genid_secret_' + inputId.value.trim());
@@ -406,6 +424,8 @@
       return { score, percentage, isValid: percentage >= 60, reasons, matchedFactors };
     }
 
+    // Función asíncrona para limpiar keys expirados de la DB (ejecuta antes de cada verificación)
+    // Guía: Borra entradas donde expiresAt <= ahora; previene acumulación; logs para debug
     async function cleanupExpired(){
       console.log('DEBUG: Iniciando cleanup expired...'); // NUEVO: Log para ver si llega aquí
       try{
@@ -424,8 +444,12 @@
       }
     }
 
+    // Event listener para botón Limpiar: resetea input y resultado
+    // Guía: Limpia UI sin tocar DB; enfocado en UX simple
     btnClear.addEventListener('click', ()=>{ inputId.value=''; inputId.focus(); result.textContent=''; });
 
+    // Event listener principal para botón Ingresar: maneja flujo completo de validación
+    // Guía: 1. Limpia expirados. 2. Valida patrón. 3. Consulta DB. 4. Si nuevo: activa con fingerprint. 5. Si existente: chequea expiración + score fingerprint (5 factores). 6. Regenera cookie si falla cross-site. Logs detallados para debug
     btnCheck.addEventListener('click', async ()=>{
       console.log('DEBUG: Click en Ingresar - Iniciando verificación'); // NUEVO: Log inicial
       result.textContent = 'Verificando...';
@@ -442,7 +466,9 @@
       if(!type){ 
         console.log('DEBUG: Tipo inválido'); // NUEVO: Log
         result.textContent = '';
-        showToast('Key inválido.', 'error');
+        // MODIFICADO: Mensaje breve para key inválido (formato/patrón no coincide)
+        // Mejora: Corto y directo, sin detalles técnicos
+        showToast('Key no válido.', 'error');
         return; 
       }
       console.log('DEBUG: Tipo detectado:', type); // NUEVO: Log
@@ -453,7 +479,9 @@
         console.log('DEBUG: Snap obtenido, exists?', snap.exists()); // NUEVO: Log después get
         if(!snap.exists()){
           result.textContent = '';
-          showToast('El Key a expirado, pide uno nuevo al creador.', 'error');
+          // MODIFICADO: Mensaje para key no encontrado (equivalente a expirado/no registrado)
+          // Mejora: Unificado con expirado, breve y guía al usuario al creador
+          showToast('Key expirado, pide uno nuevo al creador.', 'error');
           return;
         }
 
@@ -464,7 +492,9 @@
             console.log('DEBUG: Key expirada'); // NUEVO: Log
             await remove(ref(dbIds,'ids/'+id)); 
             result.textContent = '';
-            showToast('Key expirada. Fue eliminada. Solicita una nueva al creador.', 'error');
+            // MODIFICADO: Mensaje para key expirado (tiempo agotado)
+            // Mejora: Breve, indica eliminación y acción (pedir nuevo)
+            showToast('Key expirado, pide uno nuevo al creador.', 'error');
             return; 
           }
 
@@ -486,13 +516,19 @@
                 console.log('DEBUG: Regenerando cookie y extendiendo tiempo...'); // NUEVO: Log
                 await update(ref(dbIds,'ids/'+id), { cookieSecret: newCookieSecret, expiresAt: newExpiresAt });
                 setCookie('genid_secret_' + id, newCookieSecret, newExpiresAt - Date.now());
-                showToast(`Revalidado con fingerprint (score: ${percentage}%, ${matchedFactors}/5 factores). Acceso permitido ✅`, 'success');
+                // MODIFICADO: Mensaje para revalidación (fingerprint OK, cookie regenerada)
+                // Mejora: Unificado a "key correcto" breve; ignora % para simplicidad
+                showToast('Key correcto, acceso permitido ✅', 'success');
               } catch (regErr) {
                 console.error('DEBUG: Error al regenerar cookie:', regErr); // NUEVO: Catch específico
-                showToast('Acceso parcial permitido (error en cookie).', 'success'); // Fallback: permite sin regenerar
+                // MODIFICADO: Fallback para error en regeneración (acceso sin cookie nueva)
+                // Mejora: Breve, permite acceso parcial sin % o detalles
+                showToast('Acceso permitido ✅', 'success');
               }
             } else {
-              showToast(`Acceso permitido — key verificada (score: ${percentage}%, ${matchedFactors}/5 factores) ✅`, 'success');
+              // MODIFICADO: Mensaje para validación exitosa con cookie existente
+              // Mejora: Corto y positivo, sin % o factores
+              showToast('Key correcto, acceso permitido ✅', 'success');
             }
             result.textContent = '';
             return; 
@@ -500,7 +536,9 @@
           else{ 
             console.log('DEBUG: Validación fallida'); // NUEVO: Log
             result.textContent = '';
-            showToast(`Key en uso por otro (score: ${percentage}%, ${matchedFactors}/5 matches). Pide uno nuevo. Razones: ${reasons.join(', ')}`, 'error');
+            // MODIFICADO: Mensaje para validación fallida (score <60%, posible otro dispositivo)
+            // Mejora: Breve, sin %/razones (solo para debug en consola); guía a pedir nuevo
+            showToast('Key en uso por otro dispositivo, pide uno nuevo.', 'error');
             return; 
           }
         }
@@ -527,15 +565,21 @@
         setCookie('genid_secret_'+id, cookieSecret, durationMs);
         console.log('DEBUG: Activación completada'); // NUEVO: Log
         result.textContent = '';
-        showToast('Key activada con fingerprint. Acceso permitido ✅', 'success');
+        // MODIFICADO: Mensaje para activación nueva (key no activado antes)
+        // Mejora: Breve y exitoso, enfatiza verificación con éxito
+        showToast('Key nuevo verificado con éxito. Acceso permitido ✅', 'success');
 
       }catch(e){ 
         console.error('DEBUG ERROR DETALLADO: Error en verificación principal:', e); // MODIFICADO: Log completo del error para debug en consola
         result.textContent = '';
-        showToast(`Error al verificar la key: ${e.message || 'Desconocido'}. Contacta al creador. Revisa consola para detalles.`, 'error'); // MODIFICADO: Muestra mensaje de error en toast para debug
+        // MODIFICADO: Mensaje genérico para errores (Firebase/fetch, etc.)
+        // Mejora: Breve, sin detalles técnicos en UI; logs en consola para dev
+        showToast('Error al verificar la key. Contacta al creador.', 'error');
       }
     });
 
+    // Inicializa cleanup al cargar página
+    // Guía: Mantiene DB limpia desde el inicio; async para no bloquear UI
     cleanupExpired();
   </script>
 </body>
