@@ -524,41 +524,38 @@
   <div class="toast" id="toast"></div>
   <div class="stage">
     <div id="keyPanel" class="panel-1">
-      <div class="header-layer">
-        <div class="floating-icon">🔑</div>
-        <h2 class="title">king Tony ʜxᴘ 👑 Registro</h2>
-      </div>
-      <div class="content-layer">
-        <p class="description">
-          "Accede al Panel de Creación"<br>
-          Ingresa tu Key para activar el acceso temporal al Panel generador de ling. Solo podras ser dueño del key si el key es nuevo.
-        </p>
-        <div class="input-elevated">
-          <input id="inputId" type="text" maxlength="10" placeholder="TU KEY AQUÍ" autofocus inputmode="numeric" />
-        
+        <div class="header-layer">
+            <div class="floating-icon">🔑</div>
+            <h2 class="title">king Tony ʜxᴘ 👑  Registro</h2>
         </div>
-        <div class="btn-container">
-          <button class="btn-main" id="btnCheck">Ingresar</button>
-          <button class="btn-alt" id="btnClear">Limpiar</button>
+        <div class="content-layer">
+            <p class="description">
+                "Accede al Panel de Creación"<br>
+                Ingresa tu Key para activar el acceso temporal al Panel generador de ling. Solo podras ser dueño del key si el key es nuevo.
+            </p>
+            <div class="input-elevated">
+                <input id="inputId" type="text" maxlength="10" placeholder="TU KEY AQUÍ" autofocus inputmode="numeric" />
+            </div>
+            <div class="btn-container">
+                <button class="btn-main" id="btnCheck">Ingresar</button>
+                <button class="btn-alt" id="btnClear">Limpiar</button>
+            </div>
+            <div id="verificationProgress" class="hidden">
+                <div class="progress-container">
+                    <div class="progress-bar"></div>
+                </div>
+                <p>Verificando key...</p>
+            </div>
+            <div id="result" class="small" style="text-align: center; color: #ff9b9b; margin-top: 15px;"></div>
+            <div class="info-card">
+                <div class="info-title">🎁 Solo para seguidores: Pide tu Key gratis</div>
+                <p class="info-text">
+                    Envía captura ami whatsapp para demostrar de que eres seguidor en mi TikTok y te dare tu key gratis: 
+                    <a href="https://vm.tiktok.com/ZSHWvWoSgPaGx-5S0k5/" class="link" target="_blank">abrir tiktok </a><br>
+                    <button onclick="window.open('https://wa.me/918867591', '_blank')" style="margin-top: 10px; background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">"click" para obtener tu key</button>
+                </p>
+            </div>
         </div>
-        <div id="verificationProgress" class="hidden">
-          <div class="progress-container">
-            <div class="progress-bar"></div>
-          </div>
-          <p>Verificando key...</p>
-        </div>
-        <div id="result" class="small" style="text-align: center; color: #ff9b9b; margin-top: 15px;"></div>
-        <div class="info-card">
-          <div class="info-title">🎁 Solo para seguidores: Pide tu Key gratis</div>
-          <p class="info-text">
-            Envía captura ami whatsapp para demostrar de que eres seguidor en mi TikTok y te dare tu key gratis:
-            <a href="https://vm.tiktok.com/ZSHWvWoSgPaGx-5S0k5/" class="link" target="_blank">abrir tiktok </a><br>
-            <button onclick="window.open('https://wa.me/918867591', '_blank')" style="margin-top: 10px; background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">"click" para obtener tu key</button>
-            <br><br>
-            <button onclick="window.open('https://anthoyeje.github.io/panel-visual-de-key-whatsapp/', '_blank')" style="background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; padding: 10px 20px; border-radius: 15px; border: none; cursor: pointer;">"Ver" Key disponibles</button>
-          </p>
-        </div>
-      </div>
     </div>
     <div id="formPanel" class="hidden">
       <div class="stage">
@@ -847,6 +844,7 @@
       countdownFixed.classList.add('hidden');
       countdownTime.textContent='--:--:--';
       result.textContent = '';
+      verificationProgress.style.display = 'none';
     }
     btnClear.addEventListener('click', ()=>{ inputId.value=''; inputId.focus(); result.textContent=''; hideForm(); });
     btnCheck.addEventListener('click', async ()=>{
